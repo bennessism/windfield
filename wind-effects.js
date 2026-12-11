@@ -25,8 +25,14 @@ function weatherEffectKind(code=0,rain=0){
   return'clear';
 }
 
-function weatherEffectName(kind){
-  return({clear:'Clear','partly-cloudy':'Partly cloudy',cloudy:'Cloudy',drizzle:'Drizzle',rain:'Rain','heavy-rain':'Heavy rain',storm:'Thunderstorm',fog:'Mist / fog'})[kind]||'Weather';
+function weatherEffectName(kind,cloud=0){
+  if(['clear','partly-cloudy','cloudy'].includes(kind)){
+    if(cloud<=20)return 'Clear';
+    if(cloud<=50)return 'Partly Cloudy';
+    if(cloud<=80)return 'Mostly Cloudy';
+    return 'Overcast';
+  }
+  return({drizzle:'Drizzle',rain:'Rain','heavy-rain':'Heavy Rain',storm:'Thunderstorm',fog:'Fog'})[kind]||'Weather';
 }
 
 function weatherLocalHour(timezone){
