@@ -101,7 +101,7 @@ function applyWindData(data,label,area){
   if(typeof applyWeatherEffects==='function')applyWeatherEffects(data);
   const precipitation=Math.max(0,Number(data.precipitation_mm||0),Number(data.rain_mm||0)+Number(data.showers_mm||0));
   const weatherText=typeof weatherEffectName==='function'&&typeof weatherEffectKind==='function'
-    ?weatherEffectName(weatherEffectKind(Number(data.weather_code||0),precipitation))
+    ?weatherEffectName(weatherEffectKind(Number(data.weather_code||0),precipitation),Math.max(0,Math.min(100,Number(data.cloud_cover_pct||0))))
     :'';
   refreshUI(data.time,weatherText);
   seedScene(stage.clientWidth,stage.clientHeight)
